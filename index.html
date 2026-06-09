@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- viewport-fit=cover is essential for Dynamic Island & notch support -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- PWA / Installable -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- iOS PWA - hides Safari UI when launched from home screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Vibe">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- SEO -->
+  <title>Vibe Music</title>
+  <meta name="description" content="Search, stream, and save music offline. A clean PWA music player.">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ── -->
+    <header id="header">
+      <h1 id="page-title">Search</h1>
+    </header>
+
+    <!-- ── Pages ── -->
+    <main id="main">
+
+      <!-- Search page -->
+      <section id="page-search" class="page active">
+        <div class="search-wrap">
+          <div class="search-row">
+            <!-- Search icon -->
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Songs, artists…"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              aria-label="Search music"
+            >
+            <button id="search-btn">Search</button>
+          </div>
+        </div>
+
+        <!-- Empty / loading / error state -->
+        <div id="search-state" class="state-box">
+          <div class="state-icon">🎵</div>
+          <p class="state-msg">Search for any song or artist</p>
+        </div>
+
+        <!-- Results list -->
+        <div id="search-results" class="track-list hidden" role="list" aria-label="Search results"></div>
+      </section>
+
+      <!-- Library page -->
+      <section id="page-library" class="page">
+        <div id="library-state" class="state-box">
+          <div class="state-icon">🎧</div>
+          <p class="state-msg">No saved songs yet.<br>Search and save some music!</p>
+        </div>
+        <div id="library-list" class="track-list hidden" role="list" aria-label="Your library"></div>
+      </section>
+
+    </main>
+
+    <!-- ── Mini Player ── -->
+    <div id="player-bar" class="hidden" role="region" aria-label="Now playing">
+      <!-- Progress strip (top edge of player) -->
+      <div id="player-prog-track" aria-hidden="true">
+        <div id="player-prog-fill"></div>
+      </div>
+
+      <div id="player-content">
+        <img id="player-thumb" src="" alt="" loading="lazy">
+
+        <div id="player-info">
+          <p id="player-title">-</p>
+          <p id="player-artist">-</p>
+        </div>
+
+        <button id="btn-play-pause" aria-label="Play / Pause">
+          <!-- Play icon -->
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <!-- Pause icon (hidden when paused) -->
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" class="hidden" aria-hidden="true">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Bottom Nav ── -->
+    <nav id="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-page="search" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Search</span>
+      </button>
+
+      <button class="nav-btn" data-page="library" aria-label="Library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span>Library</span>
+      </button>
+    </nav>
+
+  </div><!-- /#app -->
+
+  <!-- Scripts: load in dependency order -->
+  <script src="js/db.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
